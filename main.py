@@ -22,7 +22,9 @@ from bisect import bisect_right
 
 def dp_capacity(items, cap):
     dp = [0] * (cap + 1)
-    for w, v in items:
+    # Heaviest first: early items touch the shortest slices, and the
+    # tail of dp fills in only once light items arrive.
+    for w, v in sorted(items, reverse=True):
         # dp[w:] = max(dp[w:], dp[:cap+1-w] + v), elementwise in C loops.
         dp[w:] = [a if a >= b else b
                   for a, b in zip(dp[w:], [x + v for x in dp[:cap + 1 - w]])]
